@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Open in Obsidian</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 32rem; margin: 4rem auto; padding: 0 1rem; color: #222; background: #fff; }
+  a.btn { display: inline-block; padding: .6rem 1rem; border-radius: .5rem; background: #5b47b0; color: #fff; text-decoration: none; }
+  #msg { word-break: break-word; }
+  @media (prefers-color-scheme: dark) { body { background: #1b1b1f; color: #eee; } }
+</style>
+</head>
+<body>
+<h1>Open in Obsidian</h1>
+<p id="msg">Geen notitie opgegeven. Gebruik een link in de vorm <code>#vault=Naam&amp;file=pad%2Fnaar%2Fnotitie</code>.</p>
+<p><a class="btn" id="go" hidden>Open de notitie</a></p>
+<script>
+// Stuurt een gewone https-link door naar Obsidian.
+// De notitie staat achter het # in de link en wordt dus niet naar de server gestuurd.
+(function () {
+  var raw = location.hash.length > 1 ? location.hash.slice(1) : location.search.slice(1);
+  var params = new URLSearchParams(raw);
+  var vault = params.get('vault');
+  var file = params.get('file');
+  if (!vault || !file) return;
+
+  // Alleen obsidian://open met vault en file: de pagina kan nergens anders naartoe doorsturen.
+  var url = 'obsidian://open?vault=' + encodeURIComponent(vault) + '&file=' + encodeURIComponent(file);
+
+  document.getElementById('msg').textContent = 'Notitie: ' + file + ' (vault ' + vault + ')';
+  var button = document.getElementById('go');
+  button.href = url;
+  button.hidden = false;
+
+  location.replace(url);
+})();
+</script>
+</body>
+</html>
